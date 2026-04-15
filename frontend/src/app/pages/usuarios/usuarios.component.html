@@ -1,0 +1,158 @@
+<div class="contenedor">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Usuarios</h1>
+        <button class="btn-agregar" (click)="abrirModal()">
+            Crear Usuario
+        </button>
+    </div>
+
+    <!-- TABLA -->
+    <table>
+        <thead>
+            <tr>
+                <th class="nombre">Nombre</th>
+                <th class="rol">Rol</th>
+                <th class="actions">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let u of getUsuariosFiltrados()">
+                <td>{{ getNombreCompleto(u) }}</td>
+                <td>{{ getNombreRol(u.idRol) }}</td>
+
+                <td class="actions-space">
+                    <button class="editar" (click)="editar(u)">
+                        Editar
+                    </button>
+
+                    <button class="eliminar" (click)="eliminar(u.idUsuario!)">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+            <tr *ngIf="getUsuariosFiltrados().length === 0">
+                <td colspan="3">No se encontró ningun usuario</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" *ngIf="mostrarModal">
+
+        <div class="modal">
+
+            <h2>
+                {{ modoEdicion ? 'Editar Usuario' : 'Agregar Usuario' }}
+            </h2>
+
+            <form (ngSubmit)="guardarUsuario()" #form="ngForm" class="form-mus">
+
+                <!-- NOMBRE -->
+                <input type="text" placeholder="Nombre" [(ngModel)]="nuevoUsuario.nombreUsuario" name="nombre" required
+                    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #nombre="ngModel" />
+
+                <div *ngIf="nombre.invalid && nombre.touched" class="error">
+                    El nombre es obligatorio
+                </div>
+
+                <div *ngIf="nombre.invalid && nombre.touched" class="error">
+                    Solo letras permitidas
+                </div>
+
+                <!-- APELLIDO PATERNO -->
+                <input type="text" placeholder="Apellido Paterno" [(ngModel)]="nuevoUsuario.apellidoPaterno"
+                    name="apPaterno" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #apPaterno="ngModel" />
+
+                <div *ngIf="apPaterno.invalid && apPaterno.touched" class="error">
+                    El apellido paterno es obligatorio
+                </div>
+
+                <div *ngIf="apPaterno.invalid && apPaterno.touched" class="error">
+                    Solo letras permitidas
+                </div>
+
+                <!-- APELLIDO MATERNO -->
+                <input type="text" placeholder="Apellido Materno" [(ngModel)]="nuevoUsuario.apellidoMaterno"
+                    name="apMaterno" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #apMaterno="ngModel" />
+
+                <div *ngIf="apMaterno.invalid && apMaterno.touched" class="error">
+                    El apellido materno es obligatorio
+                </div>
+
+                <div *ngIf="apMaterno.invalid && apMaterno.touched" class="error">
+                    Solo letras permitidas
+                </div>
+
+                <!-- FECHA -->
+                <input type="date" [(ngModel)]="nuevoUsuario.fechaNacimiento" name="fecha" [required]="!modoEdicion"
+                    readonly #fecha="ngModel" />
+
+                <div *ngIf="!modoEdicion && fecha.invalid && fecha.touched" class="error">
+                    La fecha es obligatoria
+                </div>
+
+                <!-- TELEFONO -->
+                <input type="text" maxlength="10" placeholder="Teléfono" [(ngModel)]="nuevoUsuario.telefono"
+                    name="telefono" required pattern="^[0-9]{10}$" #telefono="ngModel" />
+
+                <div *ngIf="telefono.invalid && telefono.touched" class="error">
+                    Teléfono inválido (10 dígitos)
+                </div>
+
+                <!-- CORREO -->
+                <input type="email" placeholder="Correo" [(ngModel)]="nuevoUsuario.correoUsuario" name="correo" required
+                    email #correo="ngModel" />
+
+                <div *ngIf="correo.invalid && correo.touched" class="error">
+                    Correo inválido
+                </div>
+
+                <ng-container *ngIf="!modoEdicion">
+
+                    <input type="password" placeholder="Contraseña" [(ngModel)]="nuevoUsuario.passwordUsuario"
+                        name="password" required minlength="6" #password="ngModel" />
+
+                    <div *ngIf="password.invalid && password.touched" class="error">
+                        Mínimo 6 caracteres
+                    </div>
+
+                </ng-container>
+
+                <!-- ROL -->
+                <select [(ngModel)]="nuevoUsuario.idRol" name="rol" required #rol="ngModel">
+
+                    <option [ngValue]="null">Selecciona rol</option>
+
+                    <option *ngFor="let r of roles" [ngValue]="r.idRol">
+                        {{ r.nombreRol }}
+                    </option>
+
+                </select>
+
+                <div *ngIf="rol.invalid && rol.touched" class="error">
+                    Selecciona un rol
+                </div>
+
+                <!-- BOTONES -->
+                <div class="acciones-modal">
+
+                    <button type="button" class="cancelar" (click)="cerrarModal()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="guardar" [disabled]="form.invalid">
+                        {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,76 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+
+    <button class="toggle" (click)="toggle()">☰</button>
+
+    <!-- Logo -->
+    <img src="/imgs/logo.png" alt="Logo Semacon" class="logo-inicio">
+
+    <ul>
+
+        <li *ngIf="rol">
+            <a routerLink="/dashboard" routerLinkActive="active">
+                Home
+            </a>
+        </li>
+
+        <li *ngIf="puedeVerInsumos()">
+            <a routerLink="/insumos" routerLinkActive="active">
+                Gestión de Inventario
+            </a>
+        </li>
+
+        <li *ngIf="puedeVerMovimientos()">
+            <a routerLink="/movimientos" routerLinkActive="active">
+                Movimientos
+            </a>
+        </li>
+
+        <li *ngIf="puedeVerReportes()">
+            <a routerLink="/reportes" routerLinkActive="active">
+                Reportes de Rendimiento
+            </a>
+        </li>
+
+        <li *ngIf="puedeVerGraficas()">
+            <a routerLink="/graficas" routerLinkActive="active">
+                Gráficas
+            </a>
+        </li>
+
+        <li *ngIf="esAdmin()">
+            <a routerLink="/usuarios" routerLinkActive="active">
+                Administrar Usuarios
+            </a>
+        </li>
+
+        <li *ngIf="esAdmin()">
+            <a routerLink="/bajo-stock" routerLinkActive="active">
+                Productos con bajo stock
+            </a>
+        </li>
+
+        <li *ngIf="esAdmin()">
+            <a routerLink="/categorias" routerLinkActive="active">
+                Categorías
+            </a>
+        </li>
+
+        <li *ngIf="esAdmin()">
+            <a routerLink="/unidades" routerLinkActive="active">
+                Unidades de Medida
+            </a>
+        </li>
+
+        <li *ngIf="esAdmin()">
+            <a routerLink="/proveedores" routerLinkActive="active">
+                Proveedores
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="logout" (click)="logout()">
+        Cerrar sesión
+    </div>
+
+</div>

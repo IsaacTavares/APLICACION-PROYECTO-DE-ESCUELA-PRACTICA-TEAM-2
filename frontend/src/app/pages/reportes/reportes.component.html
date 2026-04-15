@@ -1,0 +1,125 @@
+<div class="contenedor">
+
+    <h2>Módulo de Reportes</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Reporte General</h3>
+            <p>
+                Genere reportes de un insumo en particular en
+                un rango de fechas. Ingrese la fecha en la que
+                iniciará el rango y después la de finalización.
+            </p>
+            <div class="cont-fe">
+                <input type="date" [(ngModel)]="fechaInicioGeneral" [max]="fechaFinGeneral || hoy">
+
+
+                <input type="date" [(ngModel)]="fechaFinGeneral" [max]="hoy" [min]="fechaInicioGeneral || null">
+            </div>
+
+
+            <button (click)="generarGeneral()" class="btn-gen" [disabled]="!puedeGenerarGeneral()">
+                Generar
+            </button>
+            <div class="cont-btns">
+                <button (click)="exportarPDFGeneral()" class="btn-pdf" [disabled]="!reporteGeneral.length">
+                    PDF
+                </button>
+                <button (click)="exportarExcelGeneral()" class="btn-excel" [disabled]="!reporteGeneral.length">
+                    Excel
+                </button>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>Reporte por Insumo</h3>
+            <p>
+                Genere reportes de un insumo en particular en un rango de fechas.
+                Ingrese la fecha en la que iniciará el rango y después la de
+                finalización.
+            </p>
+            <select [(ngModel)]="idInsumo" (change)="validarInsumoSeleccionado()">
+                <option [ngValue]="0">Seleccionar insumo</option>
+                <option *ngFor="let i of insumos" [ngValue]="i.idInsumo">
+                    {{ i.nombreInsumo }}
+                </option>
+            </select>
+
+            <div class="cont-fe">
+                <input type="date" [(ngModel)]="fechaInicioInsumo" [max]="fechaFinInsumo || hoy">
+                <input type="date" [(ngModel)]="fechaFinInsumo" [max]="hoy" [min]="fechaInicioInsumo || null">
+            </div>
+            <button (click)="generarPorInsumo()" class="btn-gen" [disabled]="!puedeGenerarInsumo()">
+                Generar
+            </button>
+            <div class="cont-btns">
+                <button (click)="exportarPDFInsumo()" class="btn-pdf" [disabled]="!(reporteInsumo && reporteInsumo.length > 0)">
+                    PDF
+                </button>
+                <button (click)="exportarExcelInsumo()" class="btn-excel" [disabled]="!(reporteInsumo && reporteInsumo.length > 0)">
+                    Excel
+                </button>
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+
+    <!-- RESULTADO GENERAL -->
+    <div *ngIf="reporteGeneral.length">
+
+        <h3>Resultado General</h3>
+
+        <table>
+            <tr>
+                <th>Folio</th>
+                <th>Cliente</th>
+                <th>Insumo</th>
+                <th>Cantidad</th>
+                <th>Fecha</th>
+            </tr>
+
+            <tr *ngFor="let r of reporteGeneral">
+                <td>{{ r.folio }}</td>
+                <td>{{ r.cliente }}</td>
+                <td>{{ r.nombreInsumo }}</td>
+                <td>{{ r.cantidad }}</td>
+                <td>{{ r.fecha | date:'short' }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- RESULTADO INSUMO -->
+    <div *ngIf="reporteInsumo && reporteInsumo.length > 0">
+
+        <h3>Resultado por Insumo</h3>
+
+        <table>
+            <tr>
+                <th>Insumo</th>
+                <th>Folio</th>
+                <th>Cliente</th>
+                <th>Cantidad</th>
+                <th>Fecha</th>
+            </tr>
+
+            <tr *ngFor="let r of reporteInsumo">
+                <td>{{ r.nombreInsumo }}</td>
+                <td>{{ r.folio }}</td>
+                <td>{{ r.cliente }}</td>
+                <td>{{ r.cantidad }}</td>
+                <td>{{ r.fecha | date:'short' }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,70 @@
+.contenedor {
+  padding: 20px;
+  margin-top: 70px;
+}
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input {
+  padding: 5px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.filtrar {
+  background: #007bff;
+  color: white;
+}
+
+.limpiar {
+  background: #6c757d;
+  color: white;
+}
+
+.lista {
+  display: grid;
+  gap: 15px;
+}
+
+.card {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f5f5f5;
+}
+
+.card.entrada {
+  border-left: 5px solid green;
+}
+
+.card.salida {
+  border-left: 5px solid red;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tipo {
+  font-weight: bold;
+}
+
+.fecha {
+  font-size: 12px;
+  color: gray;
+}
+
+.loading,
+.no-data {
+  text-align: center;
+  margin-top: 20px;
+}

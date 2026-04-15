@@ -1,0 +1,32 @@
+<div class="contenedor">
+
+    <h1>Gráficas de Salidas</h1>
+
+    <div>
+        <button (click)="cargar7Dias()">Últimos 7 días</button>
+        <button (click)="cargarMes()">Mes</button>
+    </div>
+
+    <div class="filtros">
+        <input type="date" [(ngModel)]="fechaInicio" [max]="fechaHoy" (change)="onFechaInicioChange()">
+        <input type="date" [(ngModel)]="fechaFin" [min]="fechaInicio" [max]="fechaHoy">
+        <button (click)="cargarRango()" [disabled]="!fechaInicio || !fechaFin || fechaInicio > fechaFin">
+            Consultar
+        </button>
+    </div>
+
+    <div *ngIf="!chart" class="placeholder">
+        Selecciona una opción para ver la gráfica
+    </div>
+
+    <div class="rango" *ngIf="rangoTexto">
+        {{ rangoTexto }}
+    </div>
+
+    <canvas *ngIf="chart" id="canvas"></canvas>
+
+    <button class="exportar" (click)="exportarImagen()">
+        Exportar
+    </button>
+
+</div>

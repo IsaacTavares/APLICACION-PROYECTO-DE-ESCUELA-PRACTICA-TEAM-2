@@ -1,0 +1,99 @@
+.contenedor {
+  padding: 30px;
+  margin-top: 130px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-agregar {
+  padding: 8px 20px;
+  background: black;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.editar {
+  background: #4c70ff;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+}
+
+.guardar {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+}
+
+
+.guardar:disabled {
+  background: #a0a0a0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.guardar:disabled:hover {
+  background: #a0a0a0;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+
+.acciones-modal {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cancelar {
+  background: red;
+  color: white;
+  padding: 5px 10px;
+}
+
+.guardar {
+  background: green;
+  color: white;
+  padding: 5px 10px;
+}

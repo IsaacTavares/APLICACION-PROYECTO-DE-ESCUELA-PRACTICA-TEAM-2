@@ -1,0 +1,52 @@
+<div class="contenedor" *ngIf="movimiento">
+
+  <h2>Detalle del Movimiento</h2>
+
+  <!-- INFO GENERAL -->
+  <div class="info">
+
+    <p><strong>Folio:</strong> {{ movimiento.folio }}</p>
+
+    <p><strong>Cliente:</strong> {{ movimiento.cliente }}</p>
+
+    <p><strong>Teléfono:</strong> {{ movimiento.telefono }}</p>
+
+    <p><strong>Fecha:</strong> {{ movimiento.fecha | date:'short' }}</p>
+
+    <p>
+      <strong>Usuario:</strong>
+      {{ movimiento.nombreUsuario }}
+      {{ movimiento.apellidoPaterno }}
+      {{ movimiento.apellidoMaterno }}
+    </p>
+
+  </div>
+
+  <h3>Insumos</h3>
+
+  <!-- TARJETAS -->
+  <div class="grid">
+
+    <div class="card" *ngFor="let d of getDetallesFiltrados()">
+
+      <img [src]="'http://localhost:3000/uploads/insumos/' + d?.imagenInsumo" alt="imagen insumo">
+
+      <h4>{{ d.nombreInsumo }}</h4>
+
+      <p>Cantidad: {{ d.cantidad }}</p>
+
+      <p>Agregado: {{ d.fechaAgregado | date:'short' }}</p>
+
+    </div>
+
+  </div>
+  <div *ngIf="getDetallesFiltrados().length === 0">
+    <p>No se encontraron insumos</p>
+  </div>
+
+</div>
+
+<!-- SI NO HAY DATOS -->
+<div *ngIf="!movimiento">
+  <p>Cargando...</p>
+</div>

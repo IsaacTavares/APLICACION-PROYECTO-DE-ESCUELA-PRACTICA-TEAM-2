@@ -1,0 +1,178 @@
+.contenedor {
+  padding: 30px;
+  margin-top: 110px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-agregar {
+  background: #000000;
+  display: flex;
+  margin-left: auto;
+  align-items: end;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+table {
+  width: 90%;
+}
+
+td {
+  padding: 15px 0px;
+  border-top: 1px solid #6c6c6c;
+  border-bottom: 1px solid #6c6c6c;
+}
+
+.nombre {
+  width: 50%;
+  text-align: left;
+}
+
+.actions {
+  width: 30%;
+  text-align: left;
+}
+
+.cont-btns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  max-width: 250px;
+}
+
+.editar {
+  padding: 7px 40px;
+  border: none;
+  border-radius: 7px;
+  background: #4c70ff;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.5s ease;
+}
+
+.editar:hover {
+  transition: all 0.5s ease;
+  background: #1434b8;
+  color: #ffffff;
+}
+
+.eliminar {
+  padding: 7px 20px;
+  border: 1.5px solid #ff2929;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #ff2929;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.5s ease;
+}
+
+.eliminar:hover {
+  transition: all 0.5s ease;
+  background: #ff2929;
+  color: #ffffff;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal input,
+.modal textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.acciones-modal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  width: 100%;
+  gap: 15px;
+}
+
+.guardar {
+  width: 60%;
+  padding: 10px 40px;
+  border: none;
+  border-radius: 7px;
+  background: #4c70ff;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.5s ease;
+}
+
+.guardar:hover {
+  transition: all 0.5s ease;
+  background: #1434b8;
+  color: #ffffff;
+}
+
+.guardar:disabled {
+  background: #a0a0a0;
+  /* gris */
+  cursor: not-allowed;
+  /* cursor bloqueado */
+  opacity: 0.6;
+  /* efecto apagado */
+}
+
+.guardar:disabled:hover {
+  background: #a0a0a0;
+  /* evita cambio al pasar mouse */
+}
+
+.cancelar {
+  width: 40%;
+  padding: 10px 20px;
+  border: 1.5px solid #ff2929;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #ff2929;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.5s ease;
+}
+
+.cancelar:hover {
+  transition: all 0.5s ease;
+  background: #ff2929;
+  color: #ffffff;
+}

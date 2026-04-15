@@ -1,0 +1,88 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Proveedores</h1>
+    <button class="btn-agregar" (click)="abrirModal()">
+      Agregar Proveedor
+    </button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of getProveedoresFiltrados()">
+        <td>{{ p.codigoProveedor }}</td>
+        <td>{{ getNombreCompleto(p) }}</td>
+
+        <td class="cont-btns">
+          <button class="editar" (click)="editar(p)">Editar</button>
+          <button class="eliminar" (click)="eliminar(p.idProveedor)">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="getProveedoresFiltrados().length === 0">
+        <td colspan="3">No se encontró ningún proveedor</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" *ngIf="mostrarModal">
+    <div class="modal">
+
+      <h2>{{ modoEdicion ? 'Editar' : 'Agregar' }} Proveedor</h2>
+
+      <form (ngSubmit)="guardarProveedor()" #form="ngForm">
+
+        <input type="text" placeholder="Código" [(ngModel)]="nuevoProveedor.codigoProveedor" name="codigo" required
+          minlength="3" #codigo="ngModel" />
+
+        <div *ngIf="codigo.invalid && codigo.touched" class="error">
+          El código es obligatorio (mínimo 3 caracteres)
+        </div>
+
+        <input type="text" placeholder="Nombre" [(ngModel)]="nuevoProveedor.nombreProveedor" name="nombre" required
+          pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #nombre="ngModel" />
+
+        <div *ngIf="nombre.invalid && nombre.touched" class="error">
+          Solo letras permitidas
+        </div>
+
+        <input type="text" placeholder="Apellido Paterno" [(ngModel)]="nuevoProveedor.apellidoPaternoProveedor"
+          name="apP" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #apP="ngModel" />
+
+        <div *ngIf="apP.invalid && apP.touched" class="error">
+          Solo letras permitidas
+        </div>
+
+        <input type="text" placeholder="Apellido Materno" [(ngModel)]="nuevoProveedor.apellidoMaternoProveedor"
+          name="apM" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #apM="ngModel" />
+
+        <div *ngIf="apM.invalid && apM.touched" class="error">
+          Solo letras permitidas
+        </div>
+
+        <div class="acciones-modal">
+          <button type="button" class="cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="guardar" [disabled]="form.invalid">
+            Guardar
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

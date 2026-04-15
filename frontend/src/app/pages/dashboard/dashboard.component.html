@@ -1,0 +1,117 @@
+<div class="grid-cont">
+  <div class="box cont-carr">
+    <div class="cont-info-box">
+      <h2>Productos con Bajo Stock</h2>
+      <p>
+        Identifique insumos con existencia inferior al mínimo establecido.
+      </p>
+
+    </div>
+
+    <div *ngIf="getLowStockFiltrados().length > 0; else sinStock">
+
+      <div class="carousel">
+        <div class="card" *ngFor="let insumo of getLowStockFiltrados()">
+
+          <img [src]="getImagen(insumo.imagenInsumo)" alt="img" class="img-card">
+
+          <div class="space-card">
+            <h3>{{ insumo.nombreInsumo }}</h3>
+            <p class="act">Actual: {{ insumo.stockActualInsumo }}</p>
+            <p class="min">Mínimo: {{ insumo.stockMinimoInsumo }}</p>
+          </div>
+
+          <button *ngIf="esAdmin()" class="stockBtn" (click)="actualizarStock(insumo)">
+            Reabastecer
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #sinStock>
+      <div class="mensaje-vacio">
+        Todo en orden — No hay productos con bajo stock
+      </div>
+    </ng-template>
+
+
+  </div>
+
+  <div class="graf-box">
+
+    <div class="graf-header">
+      <h2>Salidas - Últimos 7 días</h2>
+      <button class="btn-ir-inv" (click)="irGraficas()">
+        Ver más
+      </button>
+    </div>
+
+    <div class="graf-container">
+      <canvas id="miniCanvas"></canvas>
+    </div>
+
+  </div>
+
+  <div class="box manag-box">
+    <h2>
+      Gestión de inventario
+    </h2>
+    <p>
+      Administre los productos de su inventario en tiempo real.
+    </p>
+
+    <button class="btn-ir-gra" (click)="irInventario()">
+      Comenzar
+    </button>
+  </div>
+</div>
+
+
+
+
+
+<!-- MODAL STOCK -->
+<div class="modal-backdrop" *ngIf="mostrarModalStock && esAdmin()">
+
+  <div class="modal">
+
+    <h2>Actualizar Stock</h2>
+
+    <p><strong>Código:</strong> {{insumoSeleccionado?.codigoInsumo}}</p>
+    <p><strong>Producto:</strong> {{insumoSeleccionado?.nombreInsumo}}</p>
+    <p><strong>Stock mínimo:</strong> {{insumoSeleccionado?.stockMinimoInsumo}}</p>
+    <p><strong>Stock actual:</strong> {{insumoSeleccionado?.stockActualInsumo}}</p>
+
+
+    <form>
+
+      <input type="number" placeholder="Cantidad a ingresar" [(ngModel)]="stockData.cantidad" name="cantidad" />
+
+      <label>Proveedor *</label>
+      <select [(ngModel)]="stockData.idProveedor" name="proveedor" required>
+        <option [ngValue]="null">-- Selecciona proveedor --</option>
+
+        <option *ngFor="let p of proveedores" [ngValue]="p.idProveedor">
+          {{ p.nombreProveedor }} {{ p.apellidoPaternoProveedor }}
+        </option>
+      </select>
+
+      <div class="acciones-modal">
+
+        <button type="button" class="cancelar" (click)="cerrarModalStock()">
+          Cancelar
+        </button>
+
+        <button type="button" class="guardar" (click)="guardarStock()" [disabled]="!stockValido()">
+          Restablecer
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

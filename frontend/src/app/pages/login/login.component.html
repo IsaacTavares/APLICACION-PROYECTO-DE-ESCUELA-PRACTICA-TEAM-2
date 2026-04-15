@@ -1,0 +1,55 @@
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-4">
+
+            <div class="card p-4">
+                <div class="cont-total">
+                    <!--AQUI INICIA EL CONTENEDOR DE LOGIN-->
+                    <div class="cont-cent">
+                        <img src="/imgs/logo.png" alt="Logo Semacon" class="logo-semacon">
+                        <h3 class="text-wel">Bienvenido</h3>
+
+
+                        <!--Formulario-->
+                        <form (ngSubmit)="login()" class="form-login">
+                            <div class="cont-usu">
+                                <label>Correo</label>
+                                <input type="email" class="form-control" [(ngModel)]="correoUsuario"
+                                    name="correoUsuario" >
+                            </div>
+
+                            <div class="cont-contr">
+                                <label>Contraseña</label>
+                                <div class="input-password">
+                                    <input [type]="mostrarPassword ? 'text' : 'password'" class="form-control"
+                                        [(ngModel)]="passwordUsuario" name="passwordUsuario" >
+
+                                    <img *ngIf="!mostrarPassword" src="/imgs/ojo-abierto.png" class="icono-ojo"
+                                        (click)="togglePassword()">
+
+                                    <img *ngIf="mostrarPassword" src="/imgs/ojo-cerrado.png" class="icono-ojo"
+                                        (click)="togglePassword()">
+                                </div>
+                            </div>
+
+
+
+                            <button type="submit" class="btn-ingresar">
+                                Ingresar
+                            </button>
+                        </form>
+
+                        <div *ngIf="errorLogin" class="alert alert-danger mt-3">
+                            {{ errorLogin }}
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>

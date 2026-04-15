@@ -1,0 +1,112 @@
+<div class="contenedor">
+
+    <div class="header">
+        <h1>Movimientos de Salidas</h1>
+
+        <button class="btn-agregar" (click)="mostrarModal=true" *ngIf="rol !== 'Solo lectura'">
+            Crear Registro
+        </button>
+    </div>
+
+    <table>     
+        <thead>
+            <tr>
+                <th>Folio</th>
+                <th>Cliente</th>
+                <th>Usuario</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody *ngIf="movimientos !== null; else loadingTpl">
+            <tr *ngFor="let m of getMovimientosFiltrados()">
+                <td>{{m.folio}}</td>
+                <td>{{m.cliente}}</td>
+                <td>{{ m.nombreCompleto }}</td>
+
+                <td class="actions">
+                    <button class="editar" (click)="verDetalle(m)">Detalles</button>
+                    <button class="guardar" (click)="irInsumos(m)" *ngIf="puedeEditar()">
+                        Insumos
+                    </button>
+                    <button (click)="eliminar(m.idMovimiento)" *ngIf="rol === 'Acceso completo'">Eliminar</button>
+
+                </td>
+            </tr>
+            <tr *ngIf="getMovimientosFiltrados().length === 0">
+                <td colspan="3">No se encontró ningun registro</td>
+            </tr>
+        </tbody>
+
+        <ng-template #loadingTpl>
+            <tr>
+                <td colspan="4">Cargando datos...</td>
+            </tr>
+        </ng-template>
+
+
+    </table>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" *ngIf="mostrarModal">
+        <div class="modal">
+            <h2>Nuevo Movimiento</h2>
+
+            <form #form="ngForm" (ngSubmit)="crear()" class="form-mu">
+
+                <!-- FOLIO -->
+                <input type="text" placeholder="Folio" [(ngModel)]="nuevo.folio" name="folio" required minlength="3"
+                    #folio="ngModel" />
+
+                <div *ngIf="folio.errors?.['required'] && folio.touched" class="error">
+                    El folio es obligatorio
+                </div>
+
+                <div *ngIf="folio.errors?.['minlength'] && folio.touched" class="error">
+                    Mínimo 3 caracteres
+                </div>
+
+                <!-- CLIENTE -->
+                <input type="text" placeholder="Cliente" [(ngModel)]="nuevo.cliente" name="cliente" required
+                    minlength="3" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" #cliente="ngModel" />
+
+                <div *ngIf="cliente.errors?.['required'] && cliente.touched" class="error">
+                    El cliente es obligatorio
+                </div>
+
+                <div *ngIf="cliente.errors?.['minlength'] && cliente.touched" class="error">
+                    Mínimo 3 caracteres
+                </div>
+
+                <div *ngIf="cliente.errors?.['pattern'] && cliente.touched" class="error">
+                    Solo letras permitidas
+                </div>
+
+                <!-- TELÉFONO -->
+                <input type="text" placeholder="Teléfono" [(ngModel)]="nuevo.telefono" name="telefono" required
+                    pattern="^[0-9]{10}$" maxlength="10" #telefono="ngModel" />
+
+                <div *ngIf="telefono.errors?.['required'] && telefono.touched" class="error">
+                    El teléfono es obligatorio
+                </div>
+
+                <div *ngIf="telefono.errors?.['pattern'] && telefono.touched" class="error">
+                    Debe tener 10 dígitos
+                </div>
+
+                <!-- BOTONES -->
+                <div class="acciones-modal">
+                    <button type="button" class="cancelar" (click)="mostrarModal=false; resetFormulario()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="guardar" [disabled]="form.invalid">
+                        Guardar
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>

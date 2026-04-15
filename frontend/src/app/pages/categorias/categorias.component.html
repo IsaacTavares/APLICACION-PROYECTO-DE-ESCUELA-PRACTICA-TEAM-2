@@ -1,0 +1,88 @@
+<div class="contenedor">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Categorías</h1>
+        <button class="btn-agregar" (click)="abrirModal()">
+            Agregar Categoría
+        </button>
+    </div>
+
+    <!-- TABLA -->
+    <table>
+        <thead>
+            <tr>
+                <th class="nombre">Nombre de Categoría</th>
+                <th class="actions">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let c of getCategoriasFiltradas()">
+                <td>{{ c.nombreCategoria }}</td>
+
+                <td class="cont-btns">
+                    <button class="editar" (click)="editar(c)">
+                        Editar
+                    </button>
+
+                    <button class="eliminar" (click)="eliminar(c.idCategoria)">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr *ngIf="getCategoriasFiltradas().length === 0">
+                <td colspan="3">No se encontró ninguna categoría</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" *ngIf="mostrarModal">
+
+        <div class="modal">
+
+            <h2>
+                {{ modoEdicion ? 'Editar Categoría' : 'Agregar Categoría' }}
+            </h2>
+
+            <form (ngSubmit)="guardarCategoria()" #form="ngForm">
+
+                <!-- NOMBRE -->
+                <input type="text" placeholder="Nombre de Categoría" [(ngModel)]="nuevaCategoria.nombreCategoria"
+                    name="nombre" required minlength="3" #nombre="ngModel" />
+
+                <div *ngIf="nombre.invalid && nombre.touched" class="error">
+                    El nombre es obligatorio (mínimo 3 caracteres)
+                </div>
+
+                <!-- DESCRIPCION -->
+                <textarea placeholder="Descripción" [(ngModel)]="nuevaCategoria.descripcionCategoria" name="descripcion"
+                    required minlength="5" #descripcion="ngModel">
+                </textarea>
+
+                <div *ngIf="descripcion.invalid && descripcion.touched" class="error">
+                    La descripción es obligatoria (mínimo 5 caracteres)
+                </div>
+
+                <!-- BOTONES -->
+                <div class="acciones-modal">
+
+                    <button type="button" class="cancelar" (click)="cerrarModal()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="guardar" [disabled]="form.invalid">
+                        {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

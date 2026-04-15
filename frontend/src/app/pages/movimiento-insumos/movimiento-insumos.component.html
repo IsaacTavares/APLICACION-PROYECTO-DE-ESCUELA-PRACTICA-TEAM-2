@@ -1,0 +1,96 @@
+<!--<p>DEBUG: {{ insumos | json }}</p>--> <!--NO DESCOMENTAR-->
+
+
+<div class="contenedor">
+
+
+
+    <h2>Seleccionar Insumos</h2>
+    <select [(ngModel)]="filtroCategoria" class="filtro">
+        <option [ngValue]="null">Todas las categorías</option>
+        <option *ngFor="let c of categorias" [ngValue]="c.idCategoria">
+            {{ c.nombreCategoria }}
+        </option>
+    </select>
+
+    <button class="btn-volver" (click)="volver()" [disabled]="tienePendientes()">
+        Hecho
+    </button>
+
+
+    <div *ngIf="filtroCategoria && getInsumoFiltrados.length === 0 && insumosSinCategoria.length > 0" class="mensaje">
+        No hay insumos en la categoría seleccionada
+    </div>
+
+    <div *ngIf="terminoBusqueda && getInsumoFiltrados.length === 0" class="mensaje">
+        No se encontró ningún insumo
+    </div>
+
+    <button class="btn-confirmar" (click)="confirmarInsumos()">
+        Confirmar insumos
+    </button>
+
+    <div class="grid">
+
+        <div class="card" *ngFor="let insumo of getInsumoFiltrados">
+
+
+            <img [src]="'http://localhost:3000/uploads/insumos/' + insumo?.imagenInsumo" alt="imagen insumo">
+
+            <h3>{{ insumo.nombreInsumo }}</h3>
+
+            <p>Stock: {{ insumo.stockActualInsumo }}</p>
+
+            <!-- CANTIDAD SELECCIONADA -->
+            <p *ngIf="cantidades[insumo.idInsumo]">
+                Cantidad: {{ cantidades[insumo.idInsumo] }}
+
+                <button (click)="seleccionar(insumo)">
+                    ✏️ <!--ME LO DIO CHAT  PERO AQUI VA UN ICONO DE UN LAPIZ :)-->
+                </button>
+            </p>
+
+            <!-- BOTONES -->
+            <div class="acciones">
+
+                <button (click)="seleccionar(insumo)">
+                    Agregar
+                </button>
+
+                <button (click)="eliminarInsumo(insumo)" [disabled]="!cantidades[insumo.idInsumo]">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" *ngIf="insumoSeleccionado">
+
+        <div class="modal-content">
+
+            <h3>{{ insumoSeleccionado.nombreInsumo }}</h3>
+
+            <p>Stock actual: {{ insumoSeleccionado.stockActualInsumo }}</p>
+
+            <input type="number" [(ngModel)]="cantidad" min="1" step="1" (input)="validarCantidad()">
+
+            <p class="error" *ngIf="errorCantidad">
+                {{ errorCantidad }}
+            </p>
+
+            <button (click)="agregar()" [disabled]="errorCantidad">
+                Guardar
+            </button>
+            <button (click)="insumoSeleccionado = null">Cancelar</button>
+
+        </div>
+
+    </div>
+
+
+
+</div>

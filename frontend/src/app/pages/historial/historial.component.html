@@ -1,0 +1,86 @@
+<div class="contenedor">
+
+  <h2>Historial del Insumo</h2>
+
+
+
+  <h3 *ngIf="nombreInsumo">Insumo: {{ nombreInsumo }}</h3>
+
+
+  <div class="filtros">
+
+    <select [(ngModel)]="filtros.tipo" class="input">
+      <option value="">Todos</option>
+      <option value="entrada">Entradas</option>
+      <option value="salida">Salidas</option>
+    </select>
+
+    <input type="date" [(ngModel)]="filtros.fechaInicio" class="input" [max]="fechaMax">
+
+    <input type="date" [(ngModel)]="filtros.fechaFin" class="input" [max]="fechaMax" [min]="filtros.fechaInicio">
+
+    <button (click)="filtrar()" class="btn filtrar">
+      Filtrar
+    </button>
+
+    <button (click)="limpiarFiltros()" class="btn limpiar">
+      Limpiar
+    </button>
+
+  </div>
+
+  <div *ngIf="mostrarMensajeInicial" class="mensaje-inicial">
+    Seleccione un periodo de fechas para consultar el historial del insumo
+  </div>
+
+  <div *ngIf="cargando" class="loading">
+    Cargando historial...
+  </div>
+
+  <div *ngIf="busquedaRealizada && !cargando && historial.length === 0" class="no-data">
+    No hay historial para este insumo
+  </div>
+
+  <div class="lista">
+
+    <div class="card" *ngFor="let h of historial" [ngClass]="getTipoClase(h.tipoMovimientoInventario)">
+
+      <div class="header">
+        <span class="tipo">
+          {{ h.tipoMovimientoInventario | uppercase }}
+        </span>
+
+        <span class="fecha">
+          {{ h.fechaMovimientoInventario | date:'short' }}
+        </span>
+      </div>
+
+      <div class="body">
+
+        <p>
+          <strong>Cantidad:</strong>
+          {{ h.cantidadMovimientoInventario }}
+        </p>
+
+        <p *ngIf="h.folio">
+          <strong>Movimiento:</strong>
+          {{ h.folio }}
+        </p>
+
+        <p *ngIf="h.observacionesMovimientoInventario">
+          <strong>Detalle:</strong>
+          {{ h.observacionesMovimientoInventario }}
+        </p>
+
+        <p *ngIf="h.idProveedor">
+          <strong>Proveedor:</strong>
+          {{ h.nombreProveedor }} {{ h.apellidoPaternoProveedor }} {{ h.apellidoMaternoProveedor }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

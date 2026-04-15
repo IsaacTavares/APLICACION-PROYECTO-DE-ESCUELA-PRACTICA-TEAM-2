@@ -1,0 +1,81 @@
+<div class="contenedor">
+
+  <h1>Productos con Bajo Stock</h1>
+
+  <select [(ngModel)]="filtroCategoria" class="filtro">
+    <option [ngValue]="null">Todas las categorías</option>
+
+    <option *ngFor="let c of categorias" [ngValue]="c.idCategoria">
+      {{ c.nombreCategoria }}
+    </option>
+  </select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Insumo</th>
+        <th>Existencia</th>
+        <th>Mínimo</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let i of getInsumosFiltrados()">
+
+        <td>{{ i.nombreInsumo }}</td>
+        <td>{{ i.stockActualInsumo }}</td>
+        <td>{{ i.stockMinimoInsumo }}</td>
+
+        <td>
+          <button class="editar" (click)="actualizarStock(i)">
+            Restablecer
+          </button>
+
+
+        </td>
+
+      </tr>
+
+      <tr *ngIf="getInsumosFiltrados().length === 0">
+        <td colspan="3">No se encontró ningun insumo</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+
+<!-- MODAL STOCK -->
+<div class="modal-backdrop" *ngIf="mostrarModalStock">
+
+  <div class="modal">
+
+    <h2>Actualizar Stock</h2>
+
+    <p><strong>Código:</strong> {{insumoSeleccionado?.codigoInsumo}}</p>
+    <p><strong>Producto:</strong> {{insumoSeleccionado?.nombreInsumo}}</p>
+    <p><strong>Stock mínimo:</strong> {{insumoSeleccionado?.stockMinimoInsumo}}</p>
+    <p><strong>Stock actual:</strong> {{insumoSeleccionado?.stockActualInsumo}}</p>
+
+    <form>
+
+      <input type="number" placeholder="Cantidad a ingresar" [(ngModel)]="stockData.cantidad" name="cantidad" />
+
+      <div class="acciones-modal">
+
+        <button type="button" class="cancelar" (click)="cerrarModalStock()">
+          Cancelar
+        </button>
+
+        <button type="button" class="guardar" (click)="guardarStock()">
+          Restablecer
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

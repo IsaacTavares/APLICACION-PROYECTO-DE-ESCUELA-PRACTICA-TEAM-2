@@ -1,0 +1,63 @@
+<div class="navbar">
+
+
+    <!--Barra cont busqueda-->
+    <div class="d-bar">
+        <!--Barra de busqueda-->
+
+        <div class="search">
+            <span class="material-symbols-outlined icono-lupa">
+                search
+            </span>
+            <input type="text" [placeholder]="placeholder" [value]="termino" (input)="busquedaActiva ? buscar($event) : null"
+                class="ent-search" [disabled]="!busquedaActiva" [class.desactivado]="!busquedaActiva">
+        </div>
+
+
+
+
+        <button class="btn-noti" (click)="toggleNotificaciones()">
+            <span class="material-symbols-outlined icono-campana">
+                notifications
+            </span>
+
+            <span class="badge">
+                {{ notificaciones.length || 0 }}
+            </span>
+        </button>
+
+        <div class="panel-noti" *ngIf="mostrarNotificaciones">
+
+            <div *ngIf="notificaciones.length === 0" class="no-noti">
+                No hay productos con bajo stock
+            </div>
+
+            <div class="noti-card" *ngFor="let item of notificaciones">
+
+                <img [src]="'http://localhost:3000/uploads/insumos/' + item.imagenInsumo" class="imgNoti">
+
+
+                <div class="info">
+                    <h4>{{ item.nombreInsumo }}</h4>
+                    <p>Stock: {{ item.stockActualInsumo }}</p>
+                    <p>Mínimo: {{ item.stockMinimoInsumo }}</p>
+                </div>
+
+                <button class="btn-ir" (click)="irABajoStock(); $event.stopPropagation()">
+                    Ir
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="user">
+            <!--<img src="/imgs/checoperfil.jpg" class="img-user">-->
+            <img [src]="imagenPerfil" class="img-user">
+            <div class="info-usu">
+                <span class="name">{{nombre}}</span>
+                <span class="role">{{rol}}</span>
+            </div>
+        </div>
+    </div>
+</div>

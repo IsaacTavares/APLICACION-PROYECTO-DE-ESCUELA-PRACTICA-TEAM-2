@@ -1,0 +1,306 @@
+<div class="contenedor">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <div class="cont-text">
+            <h1>Inventario de Insumos</h1>
+            <h3>Identifique productos con existencia inferior al minimo establecido</h3>
+        </div>
+
+        <select [(ngModel)]="filtroCategoria" class="filtro">
+            <option [ngValue]="null">Todas las categorías</option>
+            <option *ngFor="let c of categorias" [ngValue]="c.idCategoria">
+                {{ c.nombreCategoria }}
+            </option>
+        </select>
+
+        <div class="orden-box" (click)="toggleOrden()">
+
+            <img src="imgs/sort.png" alt="Ordenar" class="icono-sort">
+
+        </div>
+
+        <div class="space-btn-agr">
+            <button class="btn-agregar" (click)="abrirModal()" *ngIf="!esSoloLectura()">
+                + Agregar insumo
+            </button>
+        </div>
+
+    </div>
+
+    <div *ngIf="filtroCategoria && getInsumosFiltrados().length === 0" class="mensaje">
+        No hay insumos en la categoría seleccionada
+    </div>
+
+    <div *ngIf="terminoBusqueda && getInsumosFiltrados().length === 0" class="mensaje">
+        No se encontró ningún insumo
+    </div>
+
+    <div>
+
+    </div>
+    <!-- GRID -->
+    <div class="grid">
+
+        <div class="card" *ngFor="let insumo of getInsumosFiltrados()" (click)="verDetalle(insumo)">
+
+            <img [src]="'http://localhost:3000/uploads/insumos/' + insumo?.imagenInsumo" alt="imagen insumo">
+
+            <h3>{{insumo.nombreInsumo}}</h3>
+
+            <p class="descripcion">
+                {{insumo.descripcionInsumo}}
+            </p>
+
+            <p class="stock">
+                Stock: {{insumo.stockActualInsumo}}
+            </p>
+
+            <p><strong>Categoría:</strong> {{insumo.nombreCategoria || 'Sin categoría'}}</p>
+
+            <p>
+                <strong>Unidad:</strong>
+                {{insumo.abreviaturaUnidadMedida || 'N/A'}}
+            </p>
+
+            <p>
+                <strong>Proveedor:</strong>
+                {{ insumo.nombreProveedor }} {{ insumo.apellidoPaternoProveedor || '' }}
+            </p>
+
+            <p>
+                <strong>Tipo:</strong>
+                {{insumo.nombreTipoInsumo || 'N/A'}}
+            </p>
+
+            <div class="acciones">
+
+                <div class="ed-b" *ngIf="!esSoloLectura()">
+                    <button class="editar" (click)="editar(insumo); $event.stopPropagation()">
+                        Editar
+                    </button>
+
+                    <button class="eliminar" (click)="eliminar(insumo.idInsumo); $event.stopPropagation()">
+                        Borrar
+                    </button>
+                </div>
+
+                <button class="stockBtn" (click)="actualizarStock(insumo); $event.stopPropagation()"
+                    *ngIf="!esSoloLectura()">
+                    Actualizar Stock
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL AGREGAR / EDITAR -->
+    <div class="modal-backdrop" *ngIf="mostrarModal">
+
+        <div class="modal">
+
+            <h2 *ngIf="!modoEdicion">Agregar Insumo</h2>
+            <h2 *ngIf="modoEdicion">Editar Insumo</h2>
+
+            <form (ngSubmit)="guardarInsumo()" #form="ngForm" class="form-ins">
+
+                <!-- CODIGO -->
+                <input type="text" placeholder="Código" [(ngModel)]="nuevoInsumo.codigoInsumo" name="codigo" required
+                    #codigo="ngModel" />
+
+                <div *ngIf="codigo.invalid && codigo.touched" class="error">
+                    El código es obligatorio
+                </div>
+
+                <!-- NOMBRE -->
+                <input type="text" placeholder="Nombre" [(ngModel)]="nuevoInsumo.nombreInsumo" name="nombre" required
+                    #nombre="ngModel" />
+
+                <div *ngIf="nombre.invalid && nombre.touched" class="error">
+                    El nombre es obligatorio
+                </div>
+
+                <!-- DESCRIPCION -->
+                <textarea placeholder="Descripción" [(ngModel)]="nuevoInsumo.descripcionInsumo" name="descripcion"
+                    required #descripcion="ngModel"></textarea>
+
+                <div *ngIf="descripcion.invalid && descripcion.touched" class="error">
+                    La descripción es obligatoria
+                </div>
+
+                <!-- STOCK -->
+                <input type="number" placeholder="Stock" [(ngModel)]="nuevoInsumo.stockActualInsumo" name="stockActual"
+                    required min="0" #stockActual="ngModel" />
+
+                <div *ngIf="stockActual.invalid && stockActual.touched" class="error">
+                    Stock inválido
+                </div>
+
+                <!-- STOCK MIN -->
+                <input type="number" placeholder="Stock mínimo" [(ngModel)]="nuevoInsumo.stockMinimoInsumo"
+                    name="stockMinimo" required min="0" #stockMinimo="ngModel" />
+
+                <div *ngIf="stockMinimo.invalid && stockMinimo.touched" class="error">
+                    Stock mínimo inválido
+                </div>
+
+                <!-- IMAGEN -->
+                <input type="file" (change)="onFileSelected($event)" [required]="!modoEdicion" accept="image/*" />
+
+                <!-- CATEGORIA -->
+                <select [(ngModel)]="nuevoInsumo.idCategoria" name="categoria" required #categoria="ngModel">
+
+                    <option [ngValue]="null">Selecciona categoría</option>
+
+                    <option *ngFor="let c of categorias" [ngValue]="c.idCategoria">
+                        {{ c.nombreCategoria }}
+                    </option>
+                </select>
+
+                <div *ngIf="categoria.invalid && categoria.touched" class="error">
+                    Selecciona una categoría
+                </div>
+
+                <!-- UNIDAD -->
+                <select [(ngModel)]="nuevoInsumo.idUnidadMedida" name="unidad" required #unidad="ngModel">
+
+                    <option [ngValue]="null">Selecciona unidad</option>
+
+                    <option *ngFor="let u of unidades" [ngValue]="u.idUnidadMedida">
+                        {{u.nombreUnidadMedida}} ({{u.abreviaturaUnidadMedida}})
+                    </option>
+                </select>
+
+                <!-- PROVEEDOR -->
+                <select [(ngModel)]="nuevoInsumo.idProveedor" name="proveedor" required #proveedor="ngModel">
+
+                    <option [ngValue]="null">Selecciona proveedor</option>
+
+                    <option *ngFor="let p of proveedores" [ngValue]="p.idProveedor">
+                        {{ p.codigoProveedor }} - {{ p.nombreProveedor }} {{ p.apellidoPaternoProveedor }}
+                    </option>
+
+                </select>
+
+                <div *ngIf="proveedor.invalid && proveedor.touched" class="error">
+                    Selecciona un proveedor
+                </div>
+
+                <div *ngIf="unidad.invalid && unidad.touched" class="error">
+                    Selecciona una unidad de medida
+                </div>
+
+                <!-- TIPO -->
+                <label>Tipo de Insumo</label>
+
+                <div class="radio-group">
+
+                    <label>
+                        <input type="radio" name="tipoInsumo" [(ngModel)]="nuevoInsumo.idTipoInsumo" [value]="1"
+                            required>
+                        Horizontal
+                    </label>
+
+                    <label>
+                        <input type="radio" name="tipoInsumo" [(ngModel)]="nuevoInsumo.idTipoInsumo" [value]="2"
+                            required>
+                        Vertical
+                    </label>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="acciones-modal">
+
+                    <button type="button" (click)="cerrarModal()" class="cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="guardar" [disabled]="form.invalid">
+                        {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL STOCK -->
+    <div class="modal-backdrop" *ngIf="mostrarModalStock">
+
+        <div class="modal">
+
+            <h2>Actualizar Stock</h2>
+
+            <p><strong>Producto:</strong> {{insumoSeleccionado?.nombreInsumo}}</p>
+            <p><strong>Tipo:</strong> {{insumoSeleccionado?.nombreTipoInsumo || 'N/A'}}</p>
+            <p><strong>Unidad:</strong> {{insumoSeleccionado?.nombreUnidadMedida || 'N/A'}}</p>
+            <p><strong>Stock mínimo:</strong> {{insumoSeleccionado?.stockMinimoInsumo}}</p>
+            <p><strong>Stock actual:</strong> {{insumoSeleccionado?.stockActualInsumo}}</p>
+            <p><strong>Codigo:</strong> {{stockData.lote}}</p>
+
+            <form>
+
+                <input type="number" placeholder="Cantidad a ingresar" [(ngModel)]="stockData.cantidad"
+                    name="cantidad" />
+
+                <div class="acciones-modal">
+
+                    <button type="button" class="cancelar" (click)="cerrarModalStock()">
+                        Cancelar
+                    </button>
+
+                    <button type="button" class="guardar" (click)="guardarStock()">
+                        Restablecer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DETALLE -->
+    <div class="modal-backdrop" *ngIf="mostrarDetalle ">
+
+        <div class="modal detalle-card" #detalleModal>
+
+            <img [src]="'http://localhost:3000/uploads/insumos/' + insumoDetalle?.imagenInsumo" class="img-detalle">
+
+            <h2>{{ insumoDetalle?.nombreInsumo }}</h2>
+
+            <p><strong>Código:</strong> {{ insumoDetalle?.codigoInsumo }}</p>
+
+            <p><strong>Unidad:</strong>
+                {{ insumoDetalle?.nombreUnidadMedida }}
+                ({{ insumoDetalle?.abreviaturaUnidadMedida }})
+            </p>
+
+            <p><strong>Stock actual:</strong> {{ insumoDetalle?.stockActualInsumo }}</p>
+
+            <p><strong>Stock mínimo:</strong> {{ insumoDetalle?.stockMinimoInsumo }}</p>
+
+            <p><strong>Proveedor:</strong>
+                {{ insumoDetalle?.nombreProveedor }}
+                {{ insumoDetalle?.apellidoPaternoProveedor }}
+            </p>
+
+            <button class="cerrar" (click)="cerrarDetalle()">Cerrar</button>
+
+            <button (click)="verHistorial(insumoDetalle)" class="btn-historial">
+                Historial
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
